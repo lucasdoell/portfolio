@@ -26,7 +26,7 @@ const decisions = [
   {
     tag: "Open core",
     decision: "Parsertime stays open. Sightline builds on top of it.",
-    body: "The stats engine is MIT-licensed and anyone can run it or send a fix. Sightline pulls that core in as its upstream and adds the paid coaching tools for organisations running several rosters.",
+    body: "The stats engine is MIT-licensed and anyone can run it or send a fix. Sightline pulls that core in as its upstream and adds the paid coaching tools for organizations running several rosters.",
   },
 ];
 ---
@@ -34,9 +34,9 @@ const decisions = [
 <CaseStudy
   title="Parsertime & Sightline"
   description="Parsertime turns Overwatch scrim logs into stats for esports teams. Sightline builds coaching tools on top."
-  next={{ index: "03", title: "ChatDCA", href: "/work/chatdca" }}
+  next={{ index: "01", title: "ChatDCA", href: "/work/chatdca/" }}
 >
-  <CaseCover index="02" title="Parsertime & Sightline" tagline="Scrim stats for Overwatch teams." />
+  <CaseCover index="03" title="Parsertime & Sightline" tagline="Scrim stats for Overwatch teams." />
 
   <CaseMeta
     items={[
@@ -51,29 +51,29 @@ const decisions = [
     ]}
   />
 
-  <Overview lead="Overwatch teams scrim most nights and remember almost none of it. Parsertime keeps the numbers.">
+  <Overview
+    lead="I started working on Parsertime in late 2023 as a side project for an Overwatch team. The idea was to give coaches a way to review their team's performance after a practice match."
+  >
     <p>
-      A team hosts its scrim with a workshop code that logs every fight. After the match, the coach drops the log files
-      into Parsertime and gets the night back as stats: per-map overviews, player tables, first deaths, ultimate value,
-      map comparisons and a live estimate of who was winning each fight.
+      After a scrim, a coach can upload the match logs and see statistics such as which players died first, how
+      effectively they used their ultimates and how their performance varied between maps.
     </p>
     <p>
-      I started it in late 2023 as a side project for one team. It now tracks more than 2,000 players on 430 teams.
-      Sightline is the next step, built on the same open core: coaching tools for organisations that run several
-      rosters, now in private beta.
+      Parsertime now has more than 2,300 users on 540 teams. Sightline is the next step. It is built on the same open
+      core and adds coaching tools for organizations that run several rosters. It is in private beta now.
     </p>
   </Overview>
 
-  <Decisions title="Four decisions" note="What kept a side project fast and honest" items={decisions} />
+  <Decisions title="Four decisions" note="Technical decisions" items={decisions} />
 
   <Stats
     title="By the numbers"
     note="Since November 2023"
-    intro="Built and run by one person, with every release going out through the open-source repo first."
+    intro="I built almost all of Parsertime myself, with some help from interns in the past, and I run it on my own. Every release goes out through the open-source repo first."
     stats={[
-      { value: "2,000+", label: "Players" },
-      { value: "430", label: "Teams" },
-      { value: "21M+", label: "Stats tracked", accent: true },
+      { value: "2,300+", label: "Users" },
+      { value: "540", label: "Teams" },
+      { value: "40M+", label: "Match events", accent: true },
     ]}
   />
 </CaseStudy>

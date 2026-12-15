@@ -11,7 +11,7 @@ const decisions = [
   {
     tag: "Trust",
     decision: "Polaris never installs your agents, and never touches your keys.",
-    body: "It drives the Claude Code, Codex or OpenCode you already have, signed in the way you already signed in. Nothing to migrate, nothing new to trust with a credential.",
+    body: "It drives the Claude Code, Codex or OpenCode you already have, signed in the way you already signed in. As a result, there is nothing to migrate and nothing new to trust with a credential.",
   },
   {
     tag: "Attention",
@@ -25,7 +25,7 @@ const decisions = [
   },
   {
     tag: "Tooling",
-    decision: "Language servers are pinned and checked, not installed on a whim.",
+    decision: "I wanted the editor to behave consistently across machines.",
     body: "The editor brings its own runtime and downloads exact releases of each language server, verified by checksum. The same project behaves the same on every machine.",
   },
 ];
@@ -43,15 +43,15 @@ const swatches = ["#1A1B1D", "#BCD3FF", "#4F82E8", "#F2C84B", "#FBFBFC"];
   title="Polaris"
   description="How Polaris, an open-source home for coding agents, was designed and built."
   image="/brand/banner-night.png"
-  next={{ index: "02", title: "Parsertime & Sightline", href: "/work/sightline" }}
+  next={{ index: "03", title: "Parsertime & Sightline", href: "/work/sightline/" }}
 >
   <header class="pcover">
     <div class="pcover__art only-day" aria-hidden="true"></div>
     <div class="pcover__art pcover__art--night only-night" aria-hidden="true"></div>
     <div class="pcover__inner wrap">
       <div class="pcover__crumbs">
-        <a class="meta pcover__muted" href="/#work">← Logbook</a>
-        <span class="meta">Case study 01</span>
+        <a class="meta pcover__muted" href="/#work"><span aria-hidden="true">←</span> Work</a>
+        <span class="meta">Case study 02</span>
       </div>
       <h1 class="pcover__title">
         <img class="pixelated only-day" src="/brand/wordmark-light.png" alt="Polaris" width="356" height="112" />
@@ -134,7 +134,7 @@ const swatches = ["#1A1B1D", "#BCD3FF", "#4F82E8", "#F2C84B", "#FBFBFC"];
 
   <Stats
     title="How it was built"
-    note="Decide, write it down, send the fleet"
+    note="How I used coding agents to build Polaris"
     intro="Each feature started as a grilling session and a written decision. Then a wave of agents built it in separate copies of the repo, and a security review closed every wave before anything merged."
     stats={[
       { value: "9–12", label: "Agents per wave" },

@@ -1,0 +1,12 @@
+---
+// Link text with its arrow glyph hidden from screen readers.
+// `context` is read aloud after the label, for labels that repeat on a page.
+interface Props {
+  label: string;
+  context?: string;
+}
+const { label, context } = Astro.props;
+const [, text = label, glyph = ""] = label.match(/^(.*?)\s*([→↗])$/) ?? [];
+---
+
+{text}{context && <span class="sr-only">: {context}</span>}{glyph && <Fragment>{" "}<span aria-hidden="true">{glyph}</span></Fragment>}

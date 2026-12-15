@@ -3,14 +3,13 @@ import CaseCover from "../../components/case/CaseCover.astro";
 import CaseMeta from "../../components/case/CaseMeta.astro";
 import Decisions from "../../components/case/Decisions.astro";
 import Overview from "../../components/case/Overview.astro";
-import { links } from "../../data/links";
 import CaseStudy from "../../layouts/CaseStudy.astro";
 
 const decisions = [
   {
     tag: "Framework",
     decision: "Build on a framework, and fix it upstream when it breaks.",
-    body: "ChatDCA runs on eve, Vercel's agent framework. When something in eve didn't hold up for us, the fix went back to eve as a pull request instead of living in a private patch.",
+    body: "ChatDCA runs on eve, Vercel's agent framework. When something in eve didn't hold up for us, I sent a fix upstream as a pull request.",
   },
   {
     tag: "Models",
@@ -28,9 +27,9 @@ const decisions = [
 <CaseStudy
   title="ChatDCA"
   description="An AI assistant for New Jersey Department of Community Affairs staff, built on eve and AWS Bedrock."
-  next={{ index: "01", title: "Polaris", href: "/work/polaris" }}
+  next={{ index: "02", title: "Polaris", href: "/work/polaris/" }}
 >
-  <CaseCover index="03" title="ChatDCA" tagline="An AI assistant for New Jersey state staff." />
+  <CaseCover index="01" title="ChatDCA" tagline="An AI assistant for New Jersey state staff." />
 
   <CaseMeta
     items={[
@@ -39,15 +38,11 @@ const decisions = [
       { label: "Built on", value: "eve, AWS Bedrock" },
       { label: "For", value: "NJ Department of Community Affairs" },
     ]}
-    links={[
-      { label: "eve #1452 ↗", href: links.eve1452 },
-      { label: "eve #1453 ↗", href: links.eve1453 },
-    ]}
   />
 
   <Overview lead="State staff ask one assistant. It hands the work to the right specialist.">
     <p>
-      ChatDCA is a team of five agents. A front-door assistant takes the question and passes it to a specialist for
+      ChatDCA is a team of eight agents. A front-door assistant takes the question and passes it to a specialist for
       data analysis, forms or writing. Staff see one conversation either way.
     </p>
     <p>

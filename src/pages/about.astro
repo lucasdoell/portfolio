@@ -1,0 +1,535 @@
+---
+import Contact from "../components/Contact.astro";
+import Nav from "../components/Nav.astro";
+import { links } from "../data/links";
+import { bio, bioLead, education, jobs, skills, summary } from "../data/resume";
+import Layout from "../layouts/Layout.astro";
+
+const handle = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
+---
+
+<Layout
+  profile
+  markdown="/about.md"
+  title="About — Lucas Doell"
+  description="Lucas Doell is a software engineer in Ewing, New Jersey, who builds AI agents and the products around them. Experience, education and skills."
+>
+  <Nav slot="top" />
+
+  {/* Print only: the page becomes a one-document résumé with this as its letterhead. */}
+  <header class="letterhead wrap">
+    <p class="letterhead__name">Lucas Doell</p>
+    <p class="letterhead__line">
+      Ewing, NJ · {links.site} · {links.email} · {handle(links.linkedin)} · {handle(links.github)}
+    </p>
+    <p class="letterhead__summary">{summary}</p>
+  </header>
+
+  <header class="ahead wrap">
+    <h1 class="ahead__title">About</h1>
+    <div class="ahead__side">
+      <p class="ahead__lede">{summary}</p>
+      <div class="ahead__meta">
+        <span class="meta meta--muted">Ewing, New Jersey</span>
+        <button type="button" class="meta meta--accent ahead__print" data-print>Print or save as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="bio wrap" aria-label="Introduction">
+    <figure class="bio__portrait">
+      <img src="/portrait-520.webp" alt="Lucas Doell" width="208" height="260" />
+    </figure>
+    <div class="bio__body">
+      <p class="bio__lead">{bioLead}</p>
+      {bio.map((paragraph) => <p class="body-copy">{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="cv wrap" aria-labelledby="cv-experience">
+    <header class="cv__head">
+      <h2 id="cv-experience" class="section-title">Experience</h2>
+      <span class="meta meta--muted">2023 — Now</span>
+    </header>
+    {
+      jobs.map((job) => (
+        <article class="job">
+          <div class="job__label">
+            <h3 class="job__org">{job.org}</h3>
+            <span class="meta meta--muted">{job.about}</span>
+            <span class="meta meta--muted job__place">{job.place}</span>
+          </div>
+          <div class="job__roles">
+            {job.roles.map((role) => (
+              <div class="role">
+                <div class="role__line">
+                  <h4 class="role__title">{role.title}</h4>
+                  <span class="meta meta--muted role__span">{role.span}</span>
+                </div>
+                <ul class="role__points">
+                  {role.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="cv wrap" aria-labelledby="cv-education">
+    <header class="cv__head">
+      <h2 id="cv-education" class="section-title">Education</h2>
+      <span class="meta meta--muted">{education.span}</span>
+    </header>
+    <article class="job">
+      <div class="job__label">
+        <h3 class="job__org">{education.org}</h3>
+        <span class="meta meta--muted">{education.place}</span>
+      </div>
+      <div class="job__roles">
+        <div class="role">
+          <ul class="role__points role__points--plain">
+            <li>{education.detail}</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cv wrap" aria-labelledby="cv-skills">
+    <header class="cv__head">
+      <h2 id="cv-skills" class="section-title">Skills</h2>
+      <a class="meta meta--accent cv__more" href="/#work">See the work <span aria-hidden="true">→</span></a>
+    </header>
+    <dl class="skills">
+      {
+        skills.map((s) => (
+          <div class="skills__row">
+            <dt class="meta meta--muted">{s.label}</dt>
+            <dd>{s.items}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <Contact />
+</Layout>
+
+<style>
+  .letterhead {
+    display: none;
+  }
+
+  .ahead {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 64px;
+    padding-top: 120px;
+    padding-bottom: 56px;
+  }
+  .ahead::before {
+    content: "";
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .ahead__title {
+    margin: 0 0 0 -0.04em;
+    font-weight: 500;
+    font-size: clamp(88px, 13.9vw, 200px);
+    line-height: 0.84;
+    letter-spacing: -0.055em;
+  }
+  .ahead__side {
+    width: 420px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 6px;
+  }
+  .ahead__lede {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 34px;
+    text-wrap: pretty;
+  }
+  .ahead__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .ahead__print {
+    background: none;
+    border: 0;
+    padding: 8px 0;
+    cursor: pointer;
+  }
+  .ahead__print:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  .bio {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    padding-block: 72px 24px;
+  }
+  .bio__portrait {
+    margin: 0;
+    width: 208px;
+  }
+  .bio__portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 45% 30%;
+  }
+  .bio__body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .bio__body p {
+    margin: 0;
+  }
+  .bio__lead {
+    max-width: 760px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(30px, 2.8vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .cv__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 120px 0 40px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .section-title {
+    margin: 0;
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    padding: 40px 0 56px;
+    border-top: 1px solid var(--line);
+  }
+  .job:first-of-type {
+    border-top: 0;
+  }
+  .job__label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .job__place {
+    margin-top: -4px;
+  }
+  .job__org {
+    margin: 0;
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .job__roles {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .role {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 760px;
+  }
+  .role__line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .role__title {
+    margin: 0;
+    font-size: 17px;
+    line-height: 28px;
+    font-weight: 500;
+  }
+  .role__span {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .role__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .role__points li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 17px;
+    line-height: 28px;
+    text-wrap: pretty;
+  }
+  .role__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 10px;
+    border-top: 1px solid var(--muted);
+  }
+  .role__points--plain li {
+    padding-left: 0;
+  }
+  .role__points--plain li::before {
+    content: none;
+  }
+
+  .skills {
+    margin: 0;
+  }
+  .skills__row {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    align-items: baseline;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .skills__row dd {
+    margin: 0;
+    max-width: 760px;
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  @media (max-width: 900px) {
+    .ahead {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+      padding-top: 72px;
+      padding-bottom: 40px;
+    }
+    .ahead__side {
+      width: auto;
+    }
+    .bio,
+    .job,
+    .skills__row {
+      grid-template-columns: 1fr;
+    }
+    .bio {
+      row-gap: 32px;
+      padding-block: 48px 0;
+    }
+    .bio__portrait {
+      width: 132px;
+    }
+    .cv__head {
+      padding-top: 80px;
+    }
+    .job {
+      row-gap: 24px;
+      padding: 32px 0 48px;
+    }
+    .skills__row {
+      row-gap: 6px;
+    }
+    .role__line {
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+
+  /* Printing turns the page into a plain résumé: black on white, one column, no site chrome. */
+  @media print {
+    @page {
+      size: letter;
+      margin: 0.5in 0.65in;
+    }
+    :global(:root),
+    :global(:root[data-theme="dark"]) {
+      --bg: #fff;
+      --fg: #000;
+      --muted: #3d3d3d;
+      --line: #bdbdbd;
+      --line-strong: #000;
+      --accent: #000;
+      color-scheme: light;
+    }
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+      color: #000 !important;
+      font-size: 9.2pt;
+      line-height: 1.3;
+    }
+    :global(.nav),
+    :global(.skip),
+    :global(.colophon),
+    :global(.contact),
+    :global([data-lightbox]),
+    .ahead,
+    .bio,
+    .cv__more {
+      display: none !important;
+    }
+    :global(.wrap) {
+      max-width: none !important;
+      padding-inline: 0 !important;
+    }
+    :global(.meta) {
+      font-size: 7.5pt !important;
+      line-height: 1.4 !important;
+      letter-spacing: 0.06em !important;
+    }
+
+    .letterhead {
+      display: block;
+      padding-bottom: 8pt;
+      border-bottom: 1pt solid #000;
+    }
+    .letterhead p {
+      margin: 0;
+    }
+    .letterhead__name {
+      font-size: 22pt;
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .letterhead__line {
+      margin-top: 6pt !important;
+      font-size: 8.5pt;
+    }
+    .letterhead__summary {
+      margin-top: 4pt !important;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 11pt;
+    }
+
+    .cv__head {
+      padding: 9pt 0 2pt;
+      border-bottom: 0.5pt solid #000;
+      break-after: avoid;
+    }
+    .cv .section-title {
+      font-size: 8pt;
+      line-height: 1.4;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .cv__head > .meta {
+      display: none;
+    }
+    .job {
+      display: block;
+      padding: 4pt 0 1pt;
+      border-top: 0;
+    }
+    .job__place {
+      margin-top: 0;
+    }
+    .job__label {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8pt;
+      break-after: avoid;
+    }
+    .job__org {
+      font-size: 10.5pt;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+    .job__roles {
+      gap: 5pt;
+      margin-top: 2pt;
+    }
+    .role {
+      gap: 2pt;
+      max-width: none;
+      break-inside: avoid;
+    }
+    .role__line {
+      flex-direction: row;
+      gap: 12pt;
+    }
+    .cv {
+      break-inside: avoid;
+    }
+    .cv:first-of-type {
+      break-inside: auto;
+    }
+    .role__title {
+      font-size: 9.2pt;
+      line-height: 1.3;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .role__points {
+      gap: 1.5pt;
+    }
+    .role__points li {
+      padding-left: 11pt;
+      font-size: 9.2pt;
+      line-height: 1.3;
+      text-wrap: wrap;
+    }
+    .role__points li::before {
+      top: 6.5pt;
+      width: 5pt;
+      border-top-color: #000;
+    }
+    .skills__row {
+      grid-template-columns: 1.25in minmax(0, 1fr);
+      column-gap: 10pt;
+      padding-block: 0.5pt;
+      border-bottom: 0;
+    }
+    .skills__row:first-child {
+      padding-top: 6pt;
+    }
+    .skills__row dd {
+      max-width: none;
+      font-size: 9.2pt;
+      line-height: 1.3;
+    }
+  }
+</style>
+
+<script>
+  document.querySelector<HTMLButtonElement>("[data-print]")?.addEventListener("click", () => window.print());
+</script>

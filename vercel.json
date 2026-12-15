@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/index.md",
+      "headers": [{ "key": "Link", "value": "<https://lucasdoell.me/>; rel=\"canonical\"" }]
+    },
+    {
+      "source": "/about.md",
+      "headers": [{ "key": "Link", "value": "<https://lucasdoell.me/about/>; rel=\"canonical\"" }]
+    }
+  ]
+}

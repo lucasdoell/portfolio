@@ -1,17 +1,21 @@
 ---
-import Star from "./Star.astro";
+import { getPosts } from "../lib/posts";
 
 const path = Astro.url.pathname;
+// Writing joins the nav once there is a post to read.
+const hasPosts = (await getPosts()).length > 0;
 const links = [
   { href: "/#work", label: "Work" },
-  { href: "/writing", label: "Writing", current: path.startsWith("/writing") },
+  { href: "/about/", label: "About", current: path.startsWith("/about") },
+  ...(hasPosts || path.startsWith("/writing")
+    ? [{ href: "/writing/", label: "Writing", current: path.startsWith("/writing") }]
+    : []),
   { href: "/#contact", label: "Contact" },
 ];
 ---
 
 <header class="nav wrap">
   <a href="/" class="nav__home meta" aria-label="Lucas Doell, home">
-    <Star />
     <span>Lucas Doell</span>
   </a>
   <nav class="nav__links" aria-label="Primary">
@@ -24,10 +28,11 @@ const links = [
     }
   </nav>
   <div class="nav__end">
-    <button type="button" class="theme-toggle meta" data-theme-toggle aria-label="Switch between day and night">
+    <button type="button" class="theme-toggle meta" data-theme-toggle>
+      <span class="sr-only">Theme:</span>
       <span class="theme-toggle__day">Day</span>
-      <span aria-hidden="true">/</span>
-      <span class="theme-toggle__night">Night</span>
+      <span>/</span>
+      <span class="theme-toggle__night">Night</span><span class="sr-only" data-theme-state />
     </button>
   </div>
 </header>
@@ -63,6 +68,12 @@ const links = [
     display: flex;
     gap: 36px;
   }
+  /* 44px tall, so the links are easy to hit on a phone. */
+  .nav__home,
+  .nav__links a {
+    padding-block: 14px;
+    margin-block: 0;
+  }
   .nav__links a[aria-current="page"] {
     color: var(--accent);
   }
@@ -77,7 +88,7 @@ const links = [
     cursor: pointer;
     background: none;
     border: 0;
-    padding: 8px 0;
+    padding: 14px 0;
   }
   .theme-toggle__day {
     color: var(--fg);
@@ -98,12 +109,18 @@ const links = [
       gap: 20px;
     }
   }
+  /* Phones: the links drop to a second row under the name and the theme switch. */
   @media (max-width: 640px) {
-    .nav__links {
-      display: none;
-    }
     .nav {
-      height: 64px;
+      height: auto;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      padding-bottom: 4px;
+    }
+    .nav__links {
+      order: 3;
+      width: 100%;
+      gap: 28px;
     }
   }
 </style>
@@ -114,6 +131,13 @@ const links = [
   const toggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
   const current = () =>
     root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  // Screen readers hear which theme is on; sighted visitors see it in the label's colours.
+  const announce = () => {
+    for (const el of document.querySelectorAll("[data-theme-state]")) {
+      el.textContent = current() === "dark" ? ", night is on" : ", day is on";
+    }
+  };
+  announce();
   for (const btn of toggles) {
     btn.addEventListener("click", () => {
       const next = current() === "dark" ? "light" : "dark";
@@ -121,6 +145,7 @@ const links = [
       try {
         localStorage.setItem("ld:theme", next);
       } catch {}
+      announce();
       document.dispatchEvent(new CustomEvent("themechange", { detail: next }));
     });
   }

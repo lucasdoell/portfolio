@@ -1,20 +1,32 @@
 ---
 import Footer from "../components/Footer.astro";
 import Lightbox from "../components/Lightbox.astro";
+import { structuredData } from "../lib/structured-data";
 import "../styles/global.css";
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Path of this page's Markdown copy, when it has one. */
+  markdown?: string;
+  /** Marks the page as the profile page in structured data. */
+  profile?: boolean;
+  /** Keeps the page out of search results (the 404 page). */
+  noindex?: boolean;
 }
 
 const {
-  title = "Lucas Doell",
-  description = "Lucas Doell is a software engineer in Ewing, New Jersey. He builds AI agents for New Jersey state government, stats tools for esports teams, and Polaris, an open-source home for coding agents.",
-  image = "/brand/banner-night.png",
+  title = "Lucas Doell — Software Engineer",
+  description = "Lucas Doell is a software engineer in New Jersey. He builds AI agents and the products around them, leads a team in state government, and runs lux.dev.",
+  image = "/og.png",
+  markdown,
+  profile = false,
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+const jsonLd = structuredData({ site: Astro.site!, page: canonical, title, description, profile });
 ---
 
 <!doctype html>
@@ -23,10 +35,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title="Lucas Doell — Writing" href="/rss.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <meta name="author" content="Lucas Doell" />
     <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
 
@@ -34,8 +49,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:site_name" content="Lucas Doell" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={imageUrl} />
+    {image === "/og.png" && <meta property="og:image:width" content="1200" />}
+    {image === "/og.png" && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content="Lucas Doell, software engineer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
 
     <link rel="preload" href="/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Gambetta-VariableItalic.woff2" as="font" type="font/woff2" crossorigin />

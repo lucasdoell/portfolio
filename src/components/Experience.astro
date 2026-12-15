@@ -1,0 +1,99 @@
+---
+import { education, jobs } from "../data/resume";
+
+const rows = [
+  ...jobs.map((j) => ({ org: j.org, title: j.roles[0].title, note: j.progression, span: j.span })),
+  { org: education.org, title: "Coursework in computer science and AI", note: undefined, span: education.span },
+];
+---
+
+<section class="xp wrap" aria-labelledby="xp-title">
+  <header class="xp__head">
+    <h2 id="xp-title" class="section-title">Experience</h2>
+    <a class="meta meta--accent" href="/about/">Full history <span aria-hidden="true">→</span></a>
+  </header>
+  <ul class="xp__rows">
+    {
+      rows.map((r) => (
+        <li class="xp__row">
+          <span class="xp__org">{r.org}</span>
+          <span class="xp__title">
+            {r.title}
+            {r.note && <span class="xp__note">{r.note}</span>}
+          </span>
+          <span class="meta meta--muted xp__span">{r.span}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .xp {
+    padding-top: 160px;
+  }
+  .xp__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .section-title {
+    margin: 0;
+  }
+  .xp__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .xp__row {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr) auto;
+    column-gap: var(--col-gap);
+    align-items: baseline;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .xp__org {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 500;
+  }
+  .xp__title {
+    font-size: 17px;
+    line-height: 24px;
+    color: var(--muted);
+  }
+  .xp__note {
+    display: block;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .xp__span {
+    text-align: right;
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .xp {
+      padding-top: 104px;
+    }
+    .xp__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 2px;
+    }
+    .xp__org {
+      grid-column: 1;
+    }
+    .xp__span {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .xp__title {
+      grid-column: 1 / -1;
+      font-size: 15px;
+      line-height: 22px;
+    }
+  }
+</style>

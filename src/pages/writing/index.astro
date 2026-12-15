@@ -1,6 +1,5 @@
 ---
 import Nav from "../../components/Nav.astro";
-import Star from "../../components/Star.astro";
 import Layout from "../../layouts/Layout.astro";
 import { formatDate, getPosts, readingTime } from "../../lib/posts";
 
@@ -17,7 +16,7 @@ const posts = await getPosts();
         <span class="meta meta--muted">
           {posts.length === 0 ? "No posts yet" : `${posts.length} ${posts.length === 1 ? "post" : "posts"}`}
         </span>
-        <a class="meta meta--accent" href="/rss.xml">RSS ↗</a>
+        <a class="meta meta--accent" href="/rss.xml">RSS <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </header>
@@ -26,7 +25,7 @@ const posts = await getPosts();
     posts.length === 0 ? (
       <section class="empty wrap">
         <div class="empty__mark">
-          <Star size={24} />
+          <span class="meta meta--muted">Nothing yet</span>
         </div>
         <div class="empty__body">
           <p class="empty__title">The first post is still being written.</p>
@@ -35,10 +34,10 @@ const posts = await getPosts();
           </p>
           <div class="empty__links">
             <a class="meta meta--accent" href="/rss.xml">
-              Subscribe via RSS ↗
+              Subscribe via RSS <span aria-hidden="true">↗</span>
             </a>
             <a class="meta" href="/#work">
-              Back to the logbook
+              Back to work
             </a>
           </div>
         </div>
@@ -47,7 +46,7 @@ const posts = await getPosts();
       <ol class="archive wrap">
         {posts.map((p) => (
           <li>
-            <a class="archive__row" href={`/writing/${p.id}`}>
+            <a class="archive__row" href={`/writing/${p.id}/`}>
               <span class="meta meta--muted">
                 <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
                 {p.data.topic && <> · {p.data.topic}</>} · {readingTime(p.body)} min read
@@ -56,7 +55,7 @@ const posts = await getPosts();
                 <span class="archive__title">{p.data.title}</span>
                 <span class="archive__desc">{p.data.description}</span>
               </span>
-              <span class="meta meta--accent">Read →</span>
+              <span class="meta meta--accent">Read <span aria-hidden="true">→</span></span>
             </a>
           </li>
         ))}

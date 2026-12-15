@@ -4,7 +4,7 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://lux.dev",
+  site: "https://lucasdoell.me",
   vite: {
     plugins: [tailwindcss()],
   },

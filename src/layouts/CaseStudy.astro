@@ -19,9 +19,9 @@ const { title, description, image, next } = Astro.props;
   <nav class="case-next wrap" aria-label="Next case study">
     <a class="case-next__link" href={next.href}>
       <span class="meta meta--muted">Next case study — {next.index}</span>
-      <span class="case-next__title">{next.title} →</span>
+      <span class="case-next__title">{next.title} <span aria-hidden="true">→</span></span>
     </a>
-    <a class="meta meta--accent case-next__back" href="/#work">Back to the logbook</a>
+    <a class="meta meta--accent case-next__back" href="/#work">Back to work</a>
   </nav>
 </Layout>
 
