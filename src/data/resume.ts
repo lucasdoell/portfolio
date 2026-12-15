@@ -3,6 +3,18 @@ export type Job = { org: string; about: string; place: string; span: string; rol
 
 export const summary = "I'm a software engineer who builds AI agents and the products around them.";
 
+/** Home page introduction. */
+export const lede =
+  "Lately, most of my work has been building AI agents and the products around them. I lead a four-person engineering team in New Jersey state government. I also run lux.dev, where I build Parsertime and Polaris.";
+
+/** About page introduction: a lead sentence, then paragraphs. */
+export const bioLead = "Most of what I build now is AI agents, along with the tools I wanted for working with them.";
+export const bio = [
+  "I lead a four-person engineering team at the New Jersey Department of Community Affairs. We build public housing tools used by tens of thousands of residents, and that work has received four national awards from the National Association of Housing and Redevelopment Officials. I also built ChatDCA, the department's internal AI platform, on Vercel's eve framework.",
+  "Outside of that, I run lux.dev. I started Parsertime there in late 2023 as a side project for one Overwatch team, and it now has more than 2,300 users on 540 teams. More recently I have been building Polaris, an open-source environment for supervising coding agents. I was running a dozen agents across four machines and spending my day checking on them, and Polaris is what I wanted instead.",
+  "Most of my work is in TypeScript, and I use Python, Go and Rust where they fit better. I do my own interface work as well. When a tool I depend on breaks, I would rather send the fix upstream than keep a private patch.",
+];
+
 export const jobs: Job[] = [
   {
     org: "New Jersey Department of Community Affairs",

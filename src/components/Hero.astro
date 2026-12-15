@@ -1,4 +1,5 @@
 ---
+import { lede } from "../data/resume";
 import Nav from "./Nav.astro";
 ---
 
@@ -35,10 +36,7 @@ import Nav from "./Nav.astro";
       </h1>
 
       <div class="hero__lede">
-        <p>
-          Lately, most of my work has been building AI agents and the products around them. I lead a four-person
-          engineering team in New Jersey state government. I also run lux.dev, where I build Parsertime and Polaris.
-        </p>
+        <p>{lede}</p>
       </div>
 
       <div class="hero__strip">

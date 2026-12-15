@@ -11,7 +11,7 @@ import { getPosts } from "../lib/posts";
 const hasPosts = (await getPosts()).length > 0;
 ---
 
-<Layout>
+<Layout markdown="/index.md">
   <Hero slot="top" />
   <Work />
   <Experience />

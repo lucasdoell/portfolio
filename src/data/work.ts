@@ -1,4 +1,4 @@
-import { links } from "./links";
+import { links } from "./links.js";
 
 export type Link = { label: string; href: string; accent?: boolean };
 export type Fact = { label: string; value: string };
