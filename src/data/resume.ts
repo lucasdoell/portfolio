@@ -26,7 +26,7 @@ export const jobs: Job[] = [
         title: "Software Engineering Team Lead",
         span: "Jan 2026 — Now",
         points: [
-          "Lead a four-person engineering team that merged 2,419 pull requests across 41 projects in 2026, shipping public housing services used by tens of thousands of New Jersey residents at 99.94% average uptime over 90 days.",
+          "Lead a four-person engineering team that merged 2,400+ pull requests across 41 projects in 2026, shipping public housing services used by tens of thousands of New Jersey residents at 99.94% average uptime over 90 days.",
           "Built ChatDCA, the department's staff-facing AI platform: a router agent hands each request to specialist data-analysis and writing agents, on Vercel's eve framework and AWS Bedrock.",
           "Deployed a fleet of eight agents on eve, including the team's pull-request reviewer, which has reviewed 1,348 pull requests.",
           "Launched the NJHOMES Atlas pilot for municipalities in September 2026 and demonstrated it at the Governor's Conference on Housing and Economic Development. The team's tools have received four national NAHRO awards, including the National Award of Excellence for NJHOMES.",

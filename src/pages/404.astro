@@ -1,0 +1,56 @@
+---
+import Nav from "../components/Nav.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page not found — Lucas Doell" description="There is no page at this address." noindex>
+  <Nav slot="top" />
+  <section class="lost wrap">
+    <span class="meta meta--muted">Error 404</span>
+    <div class="lost__body">
+      <h1 class="section-title">Page not found</h1>
+      <p class="body-copy">There is no page at this address. It may have moved when I rebuilt the site.</p>
+      <div class="lost__links">
+        <a class="meta meta--accent" href="/">Home</a>
+        <a class="meta" href="/#work">Work</a>
+        <a class="meta" href="/about/">About</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .lost {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    align-content: start;
+    /* Fills the window under the nav so the footer sits at the bottom. */
+    min-height: calc(100svh - 145px);
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .lost__body {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .section-title,
+  .body-copy {
+    margin: 0;
+  }
+  .lost__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 40px;
+    row-gap: 12px;
+  }
+  @media (max-width: 900px) {
+    .lost {
+      grid-template-columns: 1fr;
+      row-gap: 28px;
+      padding-top: 80px;
+      padding-bottom: 120px;
+    }
+  }
+</style>

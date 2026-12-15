@@ -38,7 +38,7 @@ const handle = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
   <section class="bio wrap" aria-label="Introduction">
     <figure class="bio__portrait">
-      <img src="/portrait.jpg" alt="Lucas Doell" width="208" height="260" />
+      <img src="/portrait-520.webp" alt="Lucas Doell" width="208" height="260" />
     </figure>
     <div class="bio__body">
       <p class="bio__lead">{bioLead}</p>
@@ -102,7 +102,7 @@ const handle = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
   <section class="cv wrap" aria-labelledby="cv-skills">
     <header class="cv__head">
       <h2 id="cv-skills" class="section-title">Skills</h2>
-      <a class="meta meta--accent cv__more" href="/#work">See the work →</a>
+      <a class="meta meta--accent cv__more" href="/#work">See the work <span aria-hidden="true">→</span></a>
     </header>
     <dl class="skills">
       {

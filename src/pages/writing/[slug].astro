@@ -22,7 +22,7 @@ const contents = headings.filter((h) => h.depth === 2 && h.slug !== "footnote-la
   <Nav slot="top" />
   <article class="post">
     <header class="post__head wrap">
-      <a class="meta meta--muted post__back" href="/writing">← Writing</a>
+      <a class="meta meta--muted post__back" href="/writing/"><span aria-hidden="true">←</span> Writing</a>
       <div class="post__headmain">
         <span class="meta meta--muted">
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
@@ -64,14 +64,14 @@ const contents = headings.filter((h) => h.depth === 2 && h.slug !== "footnote-la
       </div>
       {
         next ? (
-          <a class="post__next" href={`/writing/${next.id}`}>
+          <a class="post__next" href={`/writing/${next.id}/`}>
             <span class="meta meta--muted">Next post</span>
-            <span class="post__nexttitle">{next.data.title} →</span>
+            <span class="post__nexttitle">{next.data.title} <span aria-hidden="true">→</span></span>
           </a>
         ) : (
-          <a class="post__next" href="/writing">
+          <a class="post__next" href="/writing/">
             <span class="meta meta--muted">More writing</span>
-            <span class="post__nexttitle">All posts →</span>
+            <span class="post__nexttitle">All posts <span aria-hidden="true">→</span></span>
           </a>
         )
       }

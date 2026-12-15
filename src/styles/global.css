@@ -138,7 +138,7 @@ a {
 }
 
 :focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -187,6 +187,12 @@ a {
   line-height: 28px;
   max-width: 640px;
   text-wrap: pretty;
+}
+
+/* Mono labels are 16px tall. Padding makes the link 28px tall to tap without moving it. */
+a.meta {
+  padding-block: 6px;
+  margin-block: -6px;
 }
 
 /* Links in mono labels get a quiet underline on hover. */

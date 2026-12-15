@@ -32,7 +32,7 @@ export const entries: Entry[] = [
       { label: "In production", value: "Eight agents" },
       { label: "Built on", value: "eve · AWS Bedrock" },
     ],
-    links: [{ label: "Case study →", href: "/work/chatdca", accent: true }],
+    links: [{ label: "Case study →", href: "/work/chatdca/", accent: true }],
   },
   {
     id: "polaris",
@@ -47,7 +47,7 @@ export const entries: Entry[] = [
       { label: "License", value: "Apache-2.0" },
     ],
     links: [
-      { label: "Case study →", href: "/work/polaris", accent: true },
+      { label: "Case study →", href: "/work/polaris/", accent: true },
       { label: "GitHub ↗", href: links.polarisRepo },
     ],
     figure: {
@@ -76,7 +76,7 @@ export const entries: Entry[] = [
       { label: "License", value: "MIT" },
     ],
     links: [
-      { label: "Case study →", href: "/work/sightline", accent: true },
+      { label: "Case study →", href: "/work/sightline/", accent: true },
       { label: "parsertime.app ↗", href: links.parsertime },
     ],
   },

@@ -1,6 +1,7 @@
 ---
 import { entries } from "../data/work";
 import Also from "./Also.astro";
+import LinkLabel from "./LinkLabel.astro";
 ---
 
 <section id="work" class="work wrap" aria-labelledby="work-title">
@@ -14,9 +15,10 @@ import Also from "./Also.astro";
       <article class="entry">
         <div class="entry__label">
           <div class="entry__line">
-            <span class="meta">
-              {String(i + 1).padStart(2, "0")} · {e.title}
-            </span>
+            <h3 class="meta entry__title">
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")} · </span>
+              {e.title}
+            </h3>
             <span class="meta meta--muted">{e.span}</span>
           </div>
           <dl class="facts">
@@ -29,12 +31,12 @@ import Also from "./Also.astro";
           </dl>
         </div>
         <div class="entry__body">
-          <h3 class="decision">{e.headline}</h3>
+          <p class="decision">{e.headline}</p>
           <p class="body-copy">{e.body}</p>
           <div class="entry__links">
             {e.links.map((l) => (
               <a class:list={["meta", { "meta--accent": l.accent }]} href={l.href}>
-                {l.label}
+                <LinkLabel label={l.label} context={l.label.startsWith("Case study") ? e.title : undefined} />
               </a>
             ))}
           </div>
@@ -88,6 +90,10 @@ import Also from "./Also.astro";
     display: flex;
     justify-content: space-between;
     gap: 16px;
+  }
+  .entry__title {
+    margin: 0;
+    font-weight: 400;
   }
   .entry__body {
     display: flex;
