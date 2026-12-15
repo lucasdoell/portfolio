@@ -1,5 +1,6 @@
 export const links = {
-  email: "lucas@lux.dev",
+  email: "lucas@lucasdoell.me",
+  site: "lucasdoell.me",
   github: "https://github.com/lucasdoell",
   linkedin: "https://www.linkedin.com/in/lucasdoell",
   twitter: "https://x.com/lucasdoell",

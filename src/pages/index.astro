@@ -1,16 +1,20 @@
 ---
 import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
 import Hero from "../components/Hero.astro";
-import Logbook from "../components/Logbook.astro";
-import PolarisBanner from "../components/PolarisBanner.astro";
+import Work from "../components/Work.astro";
 import WritingTeaser from "../components/WritingTeaser.astro";
 import Layout from "../layouts/Layout.astro";
+import { getPosts } from "../lib/posts";
+
+// The writing teaser only appears once there is something to read.
+const hasPosts = (await getPosts()).length > 0;
 ---
 
 <Layout>
   <Hero slot="top" />
-  <PolarisBanner />
-  <Logbook />
-  <WritingTeaser />
+  <Work />
+  <Experience />
+  {hasPosts && <WritingTeaser />}
   <Contact />
 </Layout>

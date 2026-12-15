@@ -1,17 +1,21 @@
 ---
-import Star from "./Star.astro";
+import { getPosts } from "../lib/posts";
 
 const path = Astro.url.pathname;
+// Writing joins the nav once there is a post to read.
+const hasPosts = (await getPosts()).length > 0;
 const links = [
   { href: "/#work", label: "Work" },
-  { href: "/writing", label: "Writing", current: path.startsWith("/writing") },
+  { href: "/about", label: "About", current: path.startsWith("/about") },
+  ...(hasPosts || path.startsWith("/writing")
+    ? [{ href: "/writing", label: "Writing", current: path.startsWith("/writing") }]
+    : []),
   { href: "/#contact", label: "Contact" },
 ];
 ---
 
 <header class="nav wrap">
   <a href="/" class="nav__home meta" aria-label="Lucas Doell, home">
-    <Star />
     <span>Lucas Doell</span>
   </a>
   <nav class="nav__links" aria-label="Primary">

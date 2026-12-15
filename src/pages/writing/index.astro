@@ -1,6 +1,5 @@
 ---
 import Nav from "../../components/Nav.astro";
-import Star from "../../components/Star.astro";
 import Layout from "../../layouts/Layout.astro";
 import { formatDate, getPosts, readingTime } from "../../lib/posts";
 
@@ -26,7 +25,7 @@ const posts = await getPosts();
     posts.length === 0 ? (
       <section class="empty wrap">
         <div class="empty__mark">
-          <Star size={24} />
+          <span class="meta meta--muted">Nothing yet</span>
         </div>
         <div class="empty__body">
           <p class="empty__title">The first post is still being written.</p>
@@ -38,7 +37,7 @@ const posts = await getPosts();
               Subscribe via RSS ↗
             </a>
             <a class="meta" href="/#work">
-              Back to the logbook
+              Back to work
             </a>
           </div>
         </div>
