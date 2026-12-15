@@ -25,7 +25,9 @@ export function homeMarkdown(site: URL) {
     const name = r.href ? `[${r.name}](${r.href})` : r.name;
     return `- **${name}** (${r.tag.replaceAll(" · ", ", ")}): ${r.note}`;
   });
-  const history = jobs.map((j) => `- ${j.roles[0].title}, ${j.org} (${j.span.replaceAll(" — ", " to ")})`);
+  const history = jobs.map(
+    (j) => `- ${j.roles[0].title}, ${j.org} (${j.span.replaceAll(" — ", " to ")})${j.progression ? `. ${j.progression}` : ""}`,
+  );
 
   return [
     "# Lucas Doell",

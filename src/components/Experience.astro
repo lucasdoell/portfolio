@@ -2,8 +2,8 @@
 import { education, jobs } from "../data/resume";
 
 const rows = [
-  ...jobs.map((j) => ({ org: j.org, title: j.roles[0].title, span: j.span })),
-  { org: education.org, title: "Coursework in computer science and AI", span: education.span },
+  ...jobs.map((j) => ({ org: j.org, title: j.roles[0].title, note: j.progression, span: j.span })),
+  { org: education.org, title: "Coursework in computer science and AI", note: undefined, span: education.span },
 ];
 ---
 
@@ -17,7 +17,10 @@ const rows = [
       rows.map((r) => (
         <li class="xp__row">
           <span class="xp__org">{r.org}</span>
-          <span class="xp__title">{r.title}</span>
+          <span class="xp__title">
+            {r.title}
+            {r.note && <span class="xp__note">{r.note}</span>}
+          </span>
           <span class="meta meta--muted xp__span">{r.span}</span>
         </li>
       ))
@@ -62,6 +65,11 @@ const rows = [
     font-size: 17px;
     line-height: 24px;
     color: var(--muted);
+  }
+  .xp__note {
+    display: block;
+    font-size: 15px;
+    line-height: 22px;
   }
   .xp__span {
     text-align: right;

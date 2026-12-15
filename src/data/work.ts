@@ -39,7 +39,7 @@ export const entries: Entry[] = [
     title: "Polaris",
     span: "Sep 2026 — Now",
     headline: "One window for every coding agent you run.",
-    body: "I was running a dozen coding agents across four machines and spending my day checking on them. I built Polaris so that I could supervise all of them from one place. It drives six agent harnesses, including Claude Code and Codex, from a desktop app, a mobile app in beta and a small daemon on each host. A lead agent can also plan a task graph and send parallel workers into isolated worktrees, with an independent inspector checking each claim. I'm the only engineer on it, and it is open source.",
+    body: "I was running a dozen coding agents across four machines and spending my day checking on them. I built Polaris so that I could supervise all of them from one place. I can start a task on one machine, check on it from my phone and respond when an agent needs something from me. For larger projects, I can have several agents work on different parts of the same codebase in parallel.",
     facts: [
       { label: "Role", value: "Sole engineer" },
       { label: "Shipped", value: "33 releases in two months" },
@@ -114,7 +114,7 @@ export const also: AlsoRow[] = [
   },
   {
     name: "DCAid",
-    note: "Benefits eligibility screening with a program directory. I delivered the first version in under two weeks.",
+    note: "Benefits eligibility screening with a program directory. I built and deployed the first version in under two weeks.",
     tag: "NJ DCA · 2025",
   },
   {

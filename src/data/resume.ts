@@ -1,5 +1,6 @@
 export type Role = { title: string; span: string; points: string[] };
-export type Job = { org: string; about: string; place: string; span: string; roles: Role[] };
+/** `progression` says how the role changed, for jobs where the title and the dates would otherwise mislead. */
+export type Job = { org: string; about: string; place: string; span: string; progression?: string; roles: Role[] };
 
 export const summary = "I'm a software engineer who builds AI agents and the products around them.";
 
@@ -8,9 +9,10 @@ export const lede =
   "Lately, most of my work has been building AI agents and the products around them. I lead a four-person engineering team in New Jersey state government. I also run lux.dev, where I build Parsertime and Polaris.";
 
 /** About page introduction: a lead sentence, then paragraphs. */
-export const bioLead = "Most of what I build now is AI agents, along with the tools I wanted for working with them.";
+export const bioLead =
+  "I joined the New Jersey Department of Community Affairs as a frontend intern in June 2025. The following January, I became the lead of a four-person engineering team.";
 export const bio = [
-  "I lead a four-person engineering team at the New Jersey Department of Community Affairs. We build public housing tools used by tens of thousands of residents, and that work has received four national awards from the National Association of Housing and Redevelopment Officials. I also built ChatDCA, the department's internal AI platform, on Vercel's eve framework.",
+  "Most of my work since then has involved building applications for New Jersey residents and developing AI agents for use within the department. The housing tools my team builds are used by tens of thousands of residents, and they have received four national awards from the National Association of Housing and Redevelopment Officials. I also built ChatDCA, the department's internal AI platform, on Vercel's eve framework.",
   "Outside of that, I run lux.dev. I started Parsertime there in late 2023 as a side project for one Overwatch team, and it now has more than 2,300 users on 540 teams. More recently I have been building Polaris, an open-source environment for supervising coding agents. I was running a dozen agents across four machines and spending my day checking on them, and Polaris is what I wanted instead.",
   "Most of my work is in TypeScript, and I use Python, Go and Rust where they fit better. I do my own interface work as well. When a tool I depend on breaks, I would rather send the fix upstream than keep a private patch.",
 ];
@@ -21,6 +23,7 @@ export const jobs: Job[] = [
     about: "State government",
     place: "Trenton, NJ · Hybrid",
     span: "2025 — Now",
+    progression: "Lead since January 2026. Joined as a frontend intern in June 2025.",
     roles: [
       {
         title: "Software Engineering Team Lead",
@@ -36,7 +39,7 @@ export const jobs: Job[] = [
         title: "Full-Stack Software Engineer",
         span: "Sep — Dec 2025",
         points: [
-          "Delivered the first version of DCAid, a benefits eligibility platform built on Next.js and AWS, from nothing to deployed in under two weeks.",
+          "Built and deployed the first version of DCAid, a benefits eligibility platform on Next.js and AWS, in under two weeks.",
           "Shipped a housing project planner for NJHOMES Choice within a week of the request.",
         ],
       },
@@ -75,7 +78,7 @@ export const jobs: Job[] = [
         title: "Senior Full-Stack Software Engineer",
         span: "Feb — Aug 2025",
         points: [
-          "Architected accessible React and TypeScript frontends, drove core architecture decisions, and mentored mid-level engineers against investor milestones.",
+          "Built accessible web applications in React and TypeScript, helped determine the frontend architecture and mentored mid-level engineers.",
         ],
       },
     ],

@@ -25,7 +25,7 @@ const decisions = [
   },
   {
     tag: "Tooling",
-    decision: "Language servers are pinned and checked, not installed on a whim.",
+    decision: "I wanted the editor to behave consistently across machines.",
     body: "The editor brings its own runtime and downloads exact releases of each language server, verified by checksum. The same project behaves the same on every machine.",
   },
 ];
@@ -134,7 +134,7 @@ const swatches = ["#1A1B1D", "#BCD3FF", "#4F82E8", "#F2C84B", "#FBFBFC"];
 
   <Stats
     title="How it was built"
-    note="Decide, write it down, send the fleet"
+    note="How I used coding agents to build Polaris"
     intro="Each feature started as a grilling session and a written decision. Then a wave of agents built it in separate copies of the repo, and a security review closed every wave before anything merged."
     stats={[
       { value: "9–12", label: "Agents per wave" },
