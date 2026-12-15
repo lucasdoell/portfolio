@@ -1,7 +1,7 @@
 export type Role = { title: string; span: string; points: string[] };
 export type Job = { org: string; about: string; span: string; roles: Role[] };
 
-export const summary = "Software engineer. I build AI agent systems and the products around them.";
+export const summary = "I'm a software engineer who builds AI agents and the products around them.";
 
 export const jobs: Job[] = [
   {

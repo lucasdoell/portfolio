@@ -36,9 +36,8 @@ import Nav from "./Nav.astro";
 
       <div class="hero__lede">
         <p>
-          I build AI agent systems and the products around them. I lead a four-person engineering team in New Jersey
-          state government, and on my own I make Parsertime, for esports teams, and Polaris, for people who run coding
-          agents.
+          Lately, most of my work has been building AI agents and the products around them. I lead a four-person
+          engineering team in New Jersey state government. I also run lux.dev, where I build Parsertime and Polaris.
         </p>
       </div>
 
@@ -83,9 +82,10 @@ import Nav from "./Nav.astro";
 
   .hero__inner {
     /* Fill the first screen under the nav; the work section starts below the fold. */
-    --hero-h: max(640px, calc(100svh - 72px));
-    /* The portrait gives up height on short screens so it never runs into the lede. */
-    --portrait-h: clamp(140px, calc(var(--hero-h) - 480px), 260px);
+    --hero-h: max(680px, calc(100svh - 72px));
+    /* The portrait gives up height on short screens, and again on narrow ones where the lede
+       wraps to more lines, so it never runs into the lede. */
+    --portrait-h: clamp(110px, calc(var(--hero-h) - 500px - max(0px, (1280px - 100vw) * 0.25)), 260px);
     position: relative;
     height: var(--hero-h);
     border-bottom: 1px solid var(--line);

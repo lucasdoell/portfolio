@@ -25,7 +25,7 @@ export const entries: Entry[] = [
     title: "ChatDCA",
     span: "2025 — Now",
     headline: "AI agents for New Jersey state staff.",
-    body: "I lead the four-person team behind the department's public housing services and its internal AI platform. ChatDCA gives staff one assistant that hands each request to a specialist agent for data analysis or writing. The same platform runs the team's pull-request reviewer, which has reviewed more than 1,300 pull requests.",
+    body: "I lead the four-person team that builds the department's public housing services and its internal AI platform. I built ChatDCA so that staff could ask one assistant and have it hand the request to a specialist agent for data analysis or writing. I later rebuilt our pull-request reviewer on the same platform, and it has reviewed more than 1,300 pull requests.",
     facts: [
       { label: "Role", value: "Team lead" },
       { label: "Team", value: "Four engineers" },
@@ -39,7 +39,7 @@ export const entries: Entry[] = [
     title: "Polaris",
     span: "Sep 2026 — Now",
     headline: "One window for every coding agent you run.",
-    body: "An open-source environment for supervising coding agents across machines. It drives six agent harnesses, Claude Code and Codex among them, from a desktop app, a mobile app in beta and a small daemon on each host. A lead agent can plan a task graph and send parallel workers into isolated worktrees, and an independent inspector checks each claim. I'm the only engineer on it.",
+    body: "I was running a dozen coding agents across four machines and spending my day checking on them. I built Polaris so that I could supervise all of them from one place. It drives six agent harnesses, including Claude Code and Codex, from a desktop app, a mobile app in beta and a small daemon on each host. A lead agent can also plan a task graph and send parallel workers into isolated worktrees, with an independent inspector checking each claim. I'm the only engineer on it, and it is open source.",
     facts: [
       { label: "Role", value: "Sole engineer" },
       { label: "Shipped", value: "33 releases in two months" },
@@ -68,7 +68,7 @@ export const entries: Entry[] = [
     title: "Parsertime & Sightline",
     span: "2023 — Now",
     headline: "Scrim stats for Overwatch teams.",
-    body: "Parsertime turns scrim logs into stats for more than 2,300 players on 540 teams, and both numbers roughly tripled in 2026. It has processed over 40 million match events, the code is open source, and 26 customers have paid for it. Sightline is what comes next: coaching tools for esports teams, now in private beta.",
+    body: "I started Parsertime in late 2023 as a side project for one Overwatch team. It turns scrim logs into stats, and it now has more than 2,300 users on 540 teams. Both of those numbers roughly tripled in 2026. It has processed over 40 million match events, the code is open source, and 26 customers have paid for it so far. Sightline is what I'm building next. It adds coaching tools for esports teams and is in private beta.",
     facts: [
       { label: "Role", value: "Founder, lead engineer" },
       { label: "Users", value: "2,300+ on 540 teams" },
@@ -85,7 +85,7 @@ export const entries: Entry[] = [
     title: "Open source",
     span: "Upstream",
     headline: "Fixes to the tools I build on.",
-    body: "Two pull requests to eve, Vercel's agent framework. One stops an agent from seeing Linear threads that belong to other agents. The other keeps a failed web search on Bedrock from taking down the whole request, and Vercel's own follow-up took the same approach. In Next.js, a co-authored fix ends an endless prefetch loop in parallel routes.",
+    body: "When something breaks in a tool I depend on, I would rather send the fix upstream than keep a private patch. I have opened two pull requests to eve, Vercel's agent framework. The first stops an agent from seeing Linear threads that belong to other agents. The second keeps a failed web search on Bedrock from taking down the whole request, and Vercel's own follow-up took the same approach. I also co-authored a fix in Next.js for an endless prefetch loop in parallel routes.",
     facts: [
       { label: "Role", value: "Contributor" },
       { label: "Projects", value: "vercel/eve · vercel/next.js" },
@@ -108,12 +108,12 @@ export const also: AlsoRow[] = [
   },
   {
     name: "DCAid",
-    note: "Benefits eligibility screening with a program directory. First version deployed in under two weeks.",
+    note: "Benefits eligibility screening with a program directory. I delivered the first version in under two weeks.",
     tag: "NJ DCA · 2025",
   },
   {
     name: "NJ Eviction Guide",
-    note: "Plain-language tenant rights in English and Spanish, linked from court summonses.",
+    note: "Plain-language tenant rights, linked from court summonses. I led the rewrite that made it bilingual.",
     tag: "NJ DCA · 2025",
   },
   {
@@ -129,7 +129,7 @@ export const also: AlsoRow[] = [
   },
   {
     name: "Interpreter",
-    note: "A small programming language, built twice: once in Go, once in Rust.",
+    note: "A small programming language that I wrote twice, once in Go and once in Rust.",
     tag: "2023",
   },
 ];

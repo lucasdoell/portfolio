@@ -10,7 +10,7 @@ const handle = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
 <Layout
   title="About — Lucas Doell"
-  description="Lucas Doell is a software engineer in Ewing, New Jersey, who builds AI agent systems and the products around them. Experience, education and skills."
+  description="Lucas Doell is a software engineer in Ewing, New Jersey, who builds AI agents and the products around them. Experience, education and skills."
 >
   <Nav slot="top" />
 
@@ -40,17 +40,22 @@ const handle = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
     </figure>
     <div class="bio__body">
       <p class="bio__lead">
-        Most of my work is AI agent systems: the runtime underneath them, the tools they call, and the product people
-        actually use.
+        Most of what I build now is AI agents, along with the tools I wanted for working with them.
       </p>
       <p class="body-copy">
-        I lead a four-person engineering team at the New Jersey Department of Community Affairs, where we ship public
-        housing services and the department's internal AI platform. I also run lux.dev, where I make Parsertime, an
-        analytics platform for esports teams, and Polaris, an open-source environment for supervising coding agents.
+        I lead a four-person engineering team at the New Jersey Department of Community Affairs. We ship public housing
+        services used by tens of thousands of residents. I also built ChatDCA, the department's internal AI platform,
+        on Vercel's eve framework.
       </p>
       <p class="body-copy">
-        I work mostly in TypeScript across the stack, with Python, Go and Rust where they fit. I do my own interface
-        work, and when a tool I depend on breaks, I send the fix upstream.
+        Outside of that, I run lux.dev. I started Parsertime there in late 2023 as a side project for one Overwatch
+        team, and it now has more than 2,300 users on 540 teams. More recently I have been building Polaris, an
+        open-source environment for supervising coding agents. I was running a dozen agents across four machines and
+        spending my day checking on them, and Polaris is what I wanted instead.
+      </p>
+      <p class="body-copy">
+        Most of my work is in TypeScript, and I use Python, Go and Rust where they fit better. I do my own interface
+        work as well. When a tool I depend on breaks, I would rather send the fix upstream than keep a private patch.
       </p>
     </div>
   </section>
