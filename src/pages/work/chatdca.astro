@@ -3,14 +3,13 @@ import CaseCover from "../../components/case/CaseCover.astro";
 import CaseMeta from "../../components/case/CaseMeta.astro";
 import Decisions from "../../components/case/Decisions.astro";
 import Overview from "../../components/case/Overview.astro";
-import { links } from "../../data/links";
 import CaseStudy from "../../layouts/CaseStudy.astro";
 
 const decisions = [
   {
     tag: "Framework",
     decision: "Build on a framework, and fix it upstream when it breaks.",
-    body: "ChatDCA runs on eve, Vercel's agent framework. When something in eve didn't hold up for us, I sent the fix back as a pull request instead of keeping a private patch.",
+    body: "ChatDCA runs on eve, Vercel's agent framework. When something in eve didn't hold up for us, I sent a fix upstream as a pull request.",
   },
   {
     tag: "Models",
@@ -38,10 +37,6 @@ const decisions = [
       { label: "Timeline", value: "September 2025 — now" },
       { label: "Built on", value: "eve, AWS Bedrock" },
       { label: "For", value: "NJ Department of Community Affairs" },
-    ]}
-    links={[
-      { label: "eve #1452 ↗", href: links.eve1452 },
-      { label: "eve #1453 ↗", href: links.eve1453 },
     ]}
   />
 

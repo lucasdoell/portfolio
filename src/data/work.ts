@@ -25,7 +25,7 @@ export const entries: Entry[] = [
     title: "ChatDCA",
     span: "2025 — Now",
     headline: "AI agents for New Jersey state staff.",
-    body: "I lead the four-person team that builds the department's public housing services and its internal AI platform. I built ChatDCA so that staff could ask one assistant and have it hand the request to a specialist agent for data analysis or writing. I later rebuilt our pull-request reviewer on the same platform, and it has reviewed more than 1,300 pull requests.",
+    body: "I lead the four-person team that builds the department's public housing tools and its internal AI platform. Those public tools have received four national awards from NAHRO. I built ChatDCA so that staff could ask one assistant and have it hand the request to a specialist agent for data analysis or writing. I later rebuilt our pull-request reviewer on the same platform, and it has reviewed more than 1,300 pull requests.",
     facts: [
       { label: "Role", value: "Team lead" },
       { label: "Team", value: "Four engineers" },
@@ -85,15 +85,15 @@ export const entries: Entry[] = [
     title: "Open source",
     span: "Upstream",
     headline: "Fixes to the tools I build on.",
-    body: "When something breaks in a tool I depend on, I would rather send the fix upstream than keep a private patch. I have opened two pull requests to eve, Vercel's agent framework. The first stops an agent from seeing Linear threads that belong to other agents. The second keeps a failed web search on Bedrock from taking down the whole request, and Vercel's own follow-up took the same approach. I also co-authored a fix in Next.js for an endless prefetch loop in parallel routes.",
+    body: "When something breaks in a tool I depend on, I like to find the cause and send the fix upstream. In Next.js, I traced an endless prefetch loop in parallel routes to a stale route parameter and proposed a fix. The Next.js team later merged a broader fix that includes my regression test and credits me as a co-author. In Warp, I fixed the remote server install on macOS, where the stock bash 3.2 expanded a path differently and the binary landed in the wrong directory.",
     facts: [
       { label: "Role", value: "Contributor" },
-      { label: "Projects", value: "vercel/eve · vercel/next.js" },
+      { label: "Projects", value: "vercel/next.js · warpdotdev/warp" },
+      { label: "Merged", value: "2026" },
     ],
     links: [
-      { label: "eve #1452 ↗", href: links.eve1452 },
-      { label: "eve #1453 ↗", href: links.eve1453 },
-      { label: "next.js #98073 ↗", href: links.next98073 },
+      { label: "next.js #101477 ↗", href: links.next101477 },
+      { label: "warp #10317 ↗", href: links.warp10317 },
     ],
   },
 ];
@@ -102,9 +102,15 @@ export type AlsoRow = { name: string; note: string; tag: string; href?: string }
 
 export const also: AlsoRow[] = [
   {
-    name: "NJ HOMES Choice Tool",
-    note: "A planning tool for towns working under New Jersey's affordable housing law. I added its unit cart and project planner.",
+    name: "NJHOMES Choice",
+    note: "A planning tool for towns working under New Jersey's affordable housing law. I added its unit cart and project planner. NJHOMES received NAHRO's National Award of Excellence.",
     tag: "NJ DCA · 2025",
+    href: links.njhomes,
+  },
+  {
+    name: "NJHOMES Atlas",
+    note: "Helps towns build a vacant-land inventory and embed it on their own website at no cost. My team built it, and the pilot launched in September 2026.",
+    tag: "NJ DCA · 2026",
   },
   {
     name: "DCAid",
@@ -113,8 +119,9 @@ export const also: AlsoRow[] = [
   },
   {
     name: "NJ Eviction Guide",
-    note: "Plain-language tenant rights, linked from court summonses. I led the rewrite that made it bilingual.",
+    note: "Plain-language tenant rights, linked from court summonses. I led the rewrite that made it bilingual. It received a NAHRO National Award of Merit.",
     tag: "NJ DCA · 2025",
+    href: links.evictionGuide,
   },
   {
     name: "blueseam",
